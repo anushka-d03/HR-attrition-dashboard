@@ -1,0 +1,166 @@
+-- CREATE TABLE hr_attrition (
+--     age INT,
+--     attrition INT,
+--     business_travel VARCHAR(50),
+--     daily_rate INT,
+--     department VARCHAR(50),
+--     distance_from_home INT,
+--     education INT,
+--     education_field VARCHAR(50),
+--     employee_number INT PRIMARY KEY,
+--     environment_satisfaction INT,
+--     gender VARCHAR(10),
+--     hourly_rate INT,
+--     job_level INT,
+--     job_role VARCHAR(50),
+--     job_satisfaction INT,
+--     marital_status VARCHAR(20),
+--     monthly_income INT,
+--     monthly_rate INT,
+--     num_companies_worked INT,
+--     over_time VARCHAR(10),
+--     percent_salary_hike INT,
+--     performance_rating INT,
+--     relationship_satisfaction INT,
+--     total_working_years INT,
+--     training_times_last_year INT,
+--     work_life_balance INT,
+--     years_at_company INT,
+--     years_in_current_role INT,
+--     years_since_last_promotion INT,
+--     years_with_curr_manager INT
+-- );
+
+-- SELECT COUNT(*) FROM hr_attrition_clean;
+-- SELECT * FROM hr_attrition_clean LIMIT 5;
+
+-- checking total records
+-- SELECT COUNT(*) AS total_records  
+-- FROM hr_attrition;
+
+-- checking for duplicates 
+-- SELECT employee_number, COUNT(*)
+-- FROM hr_attrition
+-- GROUP BY employee_number
+-- HAVING COUNT(*) > 1;
+
+-- checking null values
+-- SELECT
+-- COUNT(*) FILTER (WHERE age IS NULL) AS age_nulls,
+-- COUNT(*) FILTER (WHERE department IS NULL) AS department_nulls,
+-- COUNT(*) FILTER (WHERE job_role IS NULL) AS job_role_nulls,
+-- COUNT(*) FILTER (WHERE monthly_income IS NULL) AS income_nulls,
+-- COUNT(*) FILTER (WHERE attrition IS NULL) AS attrition_nulls
+-- FROM hr_attrition;
+
+--  cheking for invalid attrition values
+-- SELECT DISTINCT attrition
+-- FROM hr_attrition;
+
+-- attrition by department 
+-- SELECT
+--     department,
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS attrition_count,
+--     ROUND(100.0 * SUM(attrition) / COUNT(*), 2) AS attrition_rate
+-- FROM hr_attrition
+-- GROUP BY department;
+
+-- attrition by job role
+-- SELECT
+--     job_role,
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS attrition_count,
+--     ROUND(100.0 * SUM(attrition) / COUNT(*), 2) AS attrition_rate
+-- FROM hr_attrition
+-- GROUP BY job_role
+-- ORDER BY attrition_rate DESC;
+
+-- Attrition by Age Group
+-- SELECT
+--     CASE
+--         WHEN age < 30 THEN 'Under 30'
+--         WHEN age BETWEEN 30 AND 39 THEN '30-39'
+--         WHEN age BETWEEN 40 AND 49 THEN '40-49'
+--         ELSE '50+'
+--     END AS age_group,
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS attrition_count,
+--     ROUND(100.0 * SUM(attrition) / COUNT(*), 2) AS attrition_rate
+-- FROM hr_attrition
+-- GROUP BY age_group;
+
+-- Attrition by Salary Band
+-- SELECT
+--     CASE
+--         WHEN monthly_income < 5000 THEN 'Low'
+--         WHEN monthly_income BETWEEN 5000 AND 10000 THEN 'Medium'
+--         ELSE 'High'
+--     END AS salary_band,
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS attrition_count,
+--     ROUND(100.0 * SUM(attrition) / COUNT(*), 2) AS attrition_rate
+-- FROM hr_attrition
+-- GROUP BY salary_band;
+
+-- KPI Summary
+-- SELECT
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS total_attrition,
+--     ROUND(100.0 * SUM(attrition) / COUNT(*), 2) AS attrition_rate,
+--     ROUND(AVG(monthly_income), 2) AS avg_salary,
+--     ROUND(AVG(age), 2) AS avg_age
+-- FROM hr_attrition;
+
+-- Attrition by Education Field
+-- SELECT
+--     education_field,
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS attrition_count,
+--     ROUND(100.0 * SUM(attrition) / COUNT(*), 2) AS attrition_rate
+-- FROM hr_attrition
+-- GROUP BY education_field
+-- ORDER BY attrition_rate DESC;
+
+-- Attrition by Gender
+-- SELECT
+--     gender,
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS attrition_count,
+--     ROUND(100.0 * SUM(attrition) / COUNT(*), 2) AS attrition_rate
+-- FROM hr_attrition
+-- GROUP BY gender;
+
+-- Attrition by Business Travel
+-- SELECT
+--     business_travel,
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS attrition_count,
+--     ROUND(100.0 * SUM(attrition) / COUNT(*), 2) AS attrition_rate
+-- FROM hr_attrition
+-- GROUP BY business_travel
+-- ORDER BY attrition_rate DESC;
+
+-- Attrition by Tenure
+-- SELECT
+--     CASE
+--         WHEN years_at_company < 3 THEN '0-2 Years'
+--         WHEN years_at_company < 6 THEN '3-5 Years'
+--         WHEN years_at_company < 11 THEN '6-10 Years'
+--         ELSE '10+ Years'
+--     END AS tenure_group,
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS attrition_count,
+--     ROUND(100.0 * SUM(attrition)/COUNT(*),2) AS attrition_rate
+-- FROM hr_attrition
+-- GROUP BY tenure_group;
+
+-- SELECT
+--     COUNT(*) AS total_employees,
+--     SUM(attrition) AS attrition_count,
+--     COUNT(*) - SUM(attrition) AS active_employees,
+--     ROUND(100.0 * SUM(attrition)/COUNT(*),2) AS attrition_rate,
+--     ROUND(AVG(age),2) AS average_age,
+--     ROUND(AVG(monthly_income),2) AS average_salary,
+--     ROUND(AVG(years_at_company),2) AS average_tenure
+-- FROM hr_attrition;
